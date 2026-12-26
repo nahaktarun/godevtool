@@ -9,7 +9,7 @@ A comprehensive developer debugging toolkit for Go applications.
 
 **Zero external dependencies. 26 packages. 180 tests. Real-time web dashboard.**
 
-### Web Dashboard
+### Dashboard Preview
 
 ![godevtool dashboard](docs/dashboard.png)
 
@@ -178,6 +178,8 @@ dt.PrintTimerReport()
 // process-order        5   250ms         50ms         30ms         80ms
 ```
 
+
+### Web Dashboard
 
 ```go
 // Start monitors
@@ -382,7 +384,7 @@ dt := godevtool.New(
 
 ```
 godevtool/
-├── godevtool.go           Main DevTool facade (57 public methods)
+├── godevtool.go           Main DevTool facade
 ├── options.go             Configuration options
 ├── internal/
 │   ├── color/             ANSI color helpers
@@ -391,7 +393,7 @@ godevtool/
 ├── inspect/               Variable/struct inspector
 ├── timer/                 Execution timer + reports
 ├── stack/                 Stack trace prettifier
-├── middleware/             HTTP request/response capture
+├── middleware/            HTTP request/response capture
 ├── goroutine/             Goroutine monitor + leak detection
 ├── memstats/              Memory/GC stats collector
 ├── dashboard/             Web dashboard + SSE + REST API
@@ -455,10 +457,12 @@ Full API documentation: [pkg.go.dev/github.com/nahaktarun/godevtool](https://pkg
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Run tests (`go test ./...`)
-4. Commit your changes
-5. Push to the branch
-6. Open a Pull Request
+3. Check formatting (`gofmt -l .`)
+4. Run vet (`go vet ./...`)
+5. Run tests (`go test ./...`)
+6. Commit your changes
+7. Push to the branch
+8. Open a Pull Request
 
 ## License
 
