@@ -104,6 +104,31 @@ Output:
 15:04:05.125 ERROR [api] query failed                  error="connection refused" table=users
 ```
 
+To read the minimum level from the environment, import `os` and
+`github.com/nahaktarun/godevtool/log`. Names are case-insensitive and
+surrounding whitespace is ignored. Use `debug`, `info`, `warn` (or `warning`),
+or `error`. This example defaults to info for missing or invalid values:
+
+```go
+lvl, err := log.ParseLevel(os.Getenv("LOG_LEVEL"))
+if err != nil {
+    lvl = log.LevelInfo
+}
+dt := godevtool.New(godevtool.WithLogLevel(lvl))
+defer dt.Shutdown()
+```
+
+To let a command-line flag override the environment, add these lines before
+`godevtool.New` and import `flag`:
+
+```go
+flag.TextVar(&lvl, "log-level", lvl, "minimum log level")
+flag.Parse()
+```
+
+In JSON configuration, `log.Level` now uses names instead of integer values:
+`"warning"` is read as `log.LevelWarn` and written as `"WARN"`.
+
 ### Variable Inspector
 
 ```go
