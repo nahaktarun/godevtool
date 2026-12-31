@@ -3,8 +3,8 @@ package export
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	stdhtml "html"
+	"io"
 	"time"
 )
 
